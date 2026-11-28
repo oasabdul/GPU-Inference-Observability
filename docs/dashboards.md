@@ -55,7 +55,9 @@ Panels:
 
 - GPU utilization (`DCGM_FI_DEV_GPU_UTIL`)
 - Memory copy utilization (`DCGM_FI_DEV_MEM_COPY_UTIL`)
-- GPU memory used/free (`FB_USED`, `FB_FREE`) and computed used ratio
+- GPU memory used/free (`FB_USED`, `FB_FREE`), computed used ratio, and a
+  **GPU memory pressure** stat whose thresholds come from
+  `spec.alerts.gpu_memory_used_ratio`
 - GPU temperature and memory temperature (temperature thresholds come from
   `spec.alerts.gpu_temperature_c`)
 - Power draw vs configured limit (`POWER_USAGE`, `POWER_MGMT_LIMIT`)

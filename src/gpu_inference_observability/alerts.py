@@ -7,7 +7,7 @@ from typing import Any
 from .models import ObservabilityStack
 from .utils import format_number
 
-RUNBOOK_BASE = "https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md"
+RUNBOOK_BASE = "https://github.com/oasabdul/GPU-Inference-Observability/blob/main/docs/alerts.md"
 
 
 def _runbook(anchor: str) -> str:
@@ -47,6 +47,7 @@ def build_rule_files(config: ObservabilityStack) -> dict[str, dict[str, Any]]:
     thresholds = config.spec.alerts
     temperature = format_number(thresholds.gpu_temperature_c)
     memory_free = format_number(thresholds.gpu_memory_free_ratio)
+    memory_used = format_number(thresholds.gpu_memory_used_ratio)
     power_ratio = format_number(thresholds.gpu_power_ratio)
     failure_ratio = format_number(thresholds.request_failure_ratio)
     p95 = format_number(thresholds.p95_latency_seconds)
@@ -102,6 +103,30 @@ def build_rule_files(config: ObservabilityStack) -> dict[str, dict[str, Any]]:
                 "Requests may be preempted or rejected."
             ),
             anchor="gpu-memory-exhausted",
+        ),
+        _rule(
+            "GpuMemoryPressureHigh",
+            (
+                "(\n"
+                "  max by (node_id, gpu, instance) (DCGM_FI_DEV_FB_USED)\n"
+                "  /\n"
+                "  clamp_min("
+                "max by (node_id, gpu, instance) "
+                "(DCGM_FI_DEV_FB_USED + DCGM_FI_DEV_FB_FREE), 1)\n"
+                f") > {memory_used}"
+            ),
+            for_="10m",
+            severity="warning",
+            component="gpu",
+            summary="GPU framebuffer memory pressure is above the configured ratio",
+            description=(
+                "GPU {{ $labels.gpu }} on {{ $labels.node_id }} has used more than "
+                f"{memory_used} of framebuffer memory for 10 minutes. Free capacity "
+                "is low enough that new requests may be rejected or existing work "
+                "may be preempted. Reduce concurrency or KV cache usage, or move "
+                "workloads to another GPU."
+            ),
+            anchor="gpu-memory-pressure-high",
         ),
         _rule(
             "GpuXidErrors",

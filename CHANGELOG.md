@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 
 ## [Unreleased]
 
+### Added
+
+- `GpuMemoryPressureHigh` alert for sustained framebuffer usage above
+  `spec.alerts.gpu_memory_used_ratio` (default `0.90` for 10 minutes), including
+  a runbook and configurable warning threshold.
+- **GPU memory pressure** panel on the `gpu-hardware` dashboard with thresholds
+  driven by the same alert setting.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
@@ -50,5 +58,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 - No TLS, SSO, RBAC, or multi-tenant isolation; use a reverse proxy.
 - `promtool` rule validation is optional and skipped when unavailable.
 
-[Unreleased]: https://github.com/oasabdul/gpu-inference-observability/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/oasabdul/gpu-inference-observability/releases/tag/v0.1.0
+[Unreleased]: https://github.com/oasabdul/GPU-Inference-Observability/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/oasabdul/GPU-Inference-Observability/releases/tag/v0.1.0

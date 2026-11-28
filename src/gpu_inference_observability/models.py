@@ -293,6 +293,7 @@ class GrafanaConfig(StrictModel):
 class AlertThresholds(StrictModel):
     gpu_temperature_c: float = 85
     gpu_memory_free_ratio: float = 0.05
+    gpu_memory_used_ratio: float = 0.90
     gpu_power_ratio: float = 1.1
     request_failure_ratio: float = 0.05
     p95_latency_seconds: float = 30
@@ -314,6 +315,13 @@ class AlertThresholds(StrictModel):
     def _memory_free_ratio(cls, value: float) -> float:
         if not math.isfinite(value) or not 0.01 <= value <= 0.50:
             raise ValueError("gpu_memory_free_ratio must be between 0.01 and 0.50")
+        return value
+
+    @field_validator("gpu_memory_used_ratio")
+    @classmethod
+    def _memory_used_ratio(cls, value: float) -> float:
+        if not math.isfinite(value) or not 0.50 <= value <= 0.99:
+            raise ValueError("gpu_memory_used_ratio must be between 0.50 and 0.99")
         return value
 
     @field_validator("gpu_power_ratio")

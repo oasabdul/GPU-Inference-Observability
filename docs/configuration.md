@@ -78,6 +78,7 @@ spec:
   alerts:
     gpu_temperature_c: 85
     gpu_memory_free_ratio: 0.05
+    gpu_memory_used_ratio: 0.90
     gpu_power_ratio: 1.1
     request_failure_ratio: 0.05
     p95_latency_seconds: 30
@@ -188,6 +189,7 @@ rejected so a typo cannot silently disable a critical alert.
 |---|---|---|---|
 | `gpu_temperature_c` | `85` | 50-100 | GPU temperature alert threshold in Celsius |
 | `gpu_memory_free_ratio` | `0.05` | 0.01-0.50 | Free framebuffer fraction below which to alert |
+| `gpu_memory_used_ratio` | `0.90` | 0.50-0.99 | Used framebuffer fraction above which to alert (sustained pressure) |
 | `gpu_power_ratio` | `1.1` | 1.0-2.0 | Power draw divided by configured limit |
 | `request_failure_ratio` | `0.05` | 0.001-0.50 | Failed request fraction |
 | `p95_latency_seconds` | `30` | 0.1-600 | p95 end-to-end latency threshold |
@@ -196,6 +198,11 @@ rejected so a typo cannot silently disable a critical alert.
 
 `queue_depth` is an optional extension used by the queue-depth rule. The other
 fields follow the shared brief.
+
+`gpu_memory_used_ratio` drives `GpuMemoryPressureHigh` and the **GPU memory
+pressure** panel thresholds. `gpu_memory_free_ratio` drives
+`GpuMemoryExhausted`; keep the used threshold below `1 - gpu_memory_free_ratio`
+so pressure warns before exhaustion.
 
 ## `spec.otel`
 

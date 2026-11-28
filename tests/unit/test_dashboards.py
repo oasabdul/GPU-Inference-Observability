@@ -166,6 +166,7 @@ def test_gpu_dashboard_covers_hardware_panels(dashboards) -> None:
     assert {
         "GPU utilization",
         "GPU memory used",
+        "GPU memory pressure",
         "GPU temperature",
         "Power draw and configured limit",
         "SM and memory clocks",
@@ -174,6 +175,23 @@ def test_gpu_dashboard_covers_hardware_panels(dashboards) -> None:
         "PCIe replay rate",
         "NVLink aggregate bandwidth",
     } <= titles
+
+
+def test_gpu_memory_pressure_panel_uses_framebuffer_ratio(dashboards) -> None:
+    panels = {panel["title"]: panel for panel in dashboards["gpu-hardware"]["panels"]}
+    panel = panels["GPU memory pressure"]
+    defaults = panel["fieldConfig"]["defaults"]
+    assert defaults["unit"] == "percent"
+    assert panel["type"] == "stat"
+    assert panel["targets"][0]["datasource"] == {"type": "prometheus", "uid": "prometheus"}
+    expr = panel["targets"][0]["expr"]
+    assert "100 *" in expr
+    assert "DCGM_FI_DEV_FB_USED" in expr
+    assert "DCGM_FI_DEV_FB_FREE" in expr
+    assert "/ clamp_min(" in expr
+    steps = defaults["thresholds"]["steps"]
+    assert steps[-1]["color"] == "red"
+    assert steps[-1]["value"] == 90
 
 
 def test_server_dashboard_covers_health_panels(dashboards) -> None:

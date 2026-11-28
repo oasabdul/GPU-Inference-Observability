@@ -318,6 +318,7 @@ class DashboardBuilder:
 
 def _gpu_hardware(config: ObservabilityStack) -> dict[str, Any]:
     temp = config.spec.alerts.gpu_temperature_c
+    memory_used = config.spec.alerts.gpu_memory_used_ratio
     builder = DashboardBuilder(
         "gpu-hardware",
         "GPU hardware",
@@ -326,6 +327,14 @@ def _gpu_hardware(config: ObservabilityStack) -> dict[str, Any]:
         instance_query="label_values(DCGM_FI_DEV_GPU_UTIL, instance)",
     )
     filters = 'node_id=~"$node",gpu=~"$gpu",instance=~"$instance"'
+    memory_pressure = (
+        "100 * max by (node_id, gpu) (DCGM_FI_DEV_FB_USED{" + filters + "})"
+        " / clamp_min(max by (node_id, gpu) (DCGM_FI_DEV_FB_USED{"
+        + filters
+        + "} + DCGM_FI_DEV_FB_FREE{"
+        + filters
+        + "}), 1)"
+    )
 
     builder.add_timeseries(
         "GPU utilization",
@@ -373,20 +382,27 @@ def _gpu_hardware(config: ObservabilityStack) -> dict[str, Any]:
     )
     builder.add_timeseries(
         "GPU memory used ratio",
-        [
-            (
-                "100 * max by (node_id, gpu) (DCGM_FI_DEV_FB_USED{"
-                + filters
-                + "}) / clamp_min(max by (node_id, gpu) (DCGM_FI_DEV_FB_USED{"
-                + filters
-                + "} + DCGM_FI_DEV_FB_FREE{"
-                + filters
-                + "}), 1)",
-                "{{node_id}} / GPU {{gpu}}",
-            )
-        ],
+        [(memory_pressure, "{{node_id}} / GPU {{gpu}}")],
         unit="percent",
         description="Computed from DCGM_FI_DEV_FB_USED and DCGM_FI_DEV_FB_FREE.",
+    )
+    builder.add_stat(
+        "GPU memory pressure",
+        memory_pressure,
+        unit="percent",
+        legend="{{node_id}} / GPU {{gpu}}",
+        text_mode="value_and_name",
+        thresholds=_thresholds(
+            ("green", None),
+            ("yellow", memory_used * 100 - 10),
+            ("red", memory_used * 100),
+        ),
+        width=12,
+        height=5,
+        description=(
+            "Current framebuffer used ratio per GPU. Yellow and red thresholds "
+            "track spec.alerts.gpu_memory_used_ratio."
+        ),
     )
     builder.add_timeseries(
         "GPU temperature",

@@ -358,6 +358,84 @@
         "type": "prometheus",
         "uid": "prometheus"
       },
+      "description": "Current framebuffer used ratio per GPU. Yellow and red thresholds track spec.alerts.gpu_memory_used_ratio.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 80.0
+              },
+              {
+                "color": "red",
+                "value": 90.0
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value_and_name",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "100 * max by (node_id, gpu) (DCGM_FI_DEV_FB_USED{node_id=~\"$node\",gpu=~\"$gpu\",instance=~\"$instance\"}) / clamp_min(max by (node_id, gpu) (DCGM_FI_DEV_FB_USED{node_id=~\"$node\",gpu=~\"$gpu\",instance=~\"$instance\"} + DCGM_FI_DEV_FB_FREE{node_id=~\"$node\",gpu=~\"$gpu\",instance=~\"$instance\"}), 1)",
+          "instant": false,
+          "legendFormat": "{{node_id}} / GPU {{gpu}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "GPU memory pressure",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
       "description": "DCGM_FI_DEV_GPU_TEMP. Thresholds follow spec.alerts.gpu_temperature_c.",
       "fieldConfig": {
         "defaults": {
@@ -398,10 +476,10 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
-        "y": 16
+        "x": 0,
+        "y": 24
       },
-      "id": 6,
+      "id": 7,
       "options": {
         "legend": {
           "calcs": [
@@ -463,10 +541,10 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 0,
+        "x": 12,
         "y": 24
       },
-      "id": 7,
+      "id": 8,
       "options": {
         "legend": {
           "calcs": [
@@ -528,10 +606,10 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
-        "y": 24
+        "x": 0,
+        "y": 32
       },
-      "id": 8,
+      "id": 9,
       "options": {
         "legend": {
           "calcs": [
@@ -605,10 +683,10 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 0,
+        "x": 12,
         "y": 32
       },
-      "id": 9,
+      "id": 10,
       "options": {
         "legend": {
           "calcs": [
@@ -684,10 +762,10 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
-        "y": 32
+        "x": 0,
+        "y": 40
       },
-      "id": 10,
+      "id": 11,
       "options": {
         "legend": {
           "calcs": [
@@ -758,10 +836,10 @@
       "gridPos": {
         "h": 5,
         "w": 12,
-        "x": 0,
+        "x": 12,
         "y": 40
       },
-      "id": 11,
+      "id": 12,
       "options": {
         "colorMode": "value",
         "graphMode": "area",
@@ -818,10 +896,10 @@
       "gridPos": {
         "h": 5,
         "w": 12,
-        "x": 12,
-        "y": 40
+        "x": 0,
+        "y": 48
       },
-      "id": 12,
+      "id": 13,
       "options": {
         "colorMode": "value",
         "graphMode": "area",
@@ -882,10 +960,10 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 0,
-        "y": 45
+        "x": 12,
+        "y": 48
       },
-      "id": 13,
+      "id": 14,
       "options": {
         "legend": {
           "calcs": [
@@ -947,10 +1025,10 @@
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
-        "y": 45
+        "x": 0,
+        "y": 56
       },
-      "id": 14,
+      "id": 15,
       "options": {
         "legend": {
           "calcs": [

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/oasabdul/gpu-inference-observability/schemas/dashboard.schema.json",
+  "$id": "https://github.com/oasabdul/GPU-Inference-Observability/schemas/dashboard.schema.json",
   "title": "Grafana provisioned dashboard",
   "type": "object",
   "additionalProperties": true,

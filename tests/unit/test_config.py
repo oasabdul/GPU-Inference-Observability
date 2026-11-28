@@ -174,6 +174,8 @@ def test_invalid_metrics_path_rejected(config_dict: dict) -> None:
         ("gpu_temperature_c", 40),
         ("gpu_memory_free_ratio", 0.0),
         ("gpu_memory_free_ratio", 0.9),
+        ("gpu_memory_used_ratio", 0.2),
+        ("gpu_memory_used_ratio", 1.0),
         ("gpu_power_ratio", 0.5),
         ("gpu_power_ratio", 3.0),
         ("request_failure_ratio", 0.0),
@@ -198,6 +200,7 @@ def test_custom_alert_thresholds_are_rendered_values(config_dict: dict) -> None:
         {
             "gpu_temperature_c": 75,
             "gpu_memory_free_ratio": 0.2,
+            "gpu_memory_used_ratio": 0.92,
             "gpu_power_ratio": 1.3,
             "request_failure_ratio": 0.02,
             "p95_latency_seconds": 12,
@@ -207,6 +210,7 @@ def test_custom_alert_thresholds_are_rendered_values(config_dict: dict) -> None:
     )
     config = load(data)
     assert config.spec.alerts.gpu_temperature_c == 75
+    assert config.spec.alerts.gpu_memory_used_ratio == 0.92
     assert config.spec.alerts.queue_depth == 64
 
 

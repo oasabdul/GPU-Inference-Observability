@@ -25,7 +25,7 @@ def test_demo_renders_without_gpu_or_docker(tmp_path: Path) -> None:
     text = buffer.getvalue()
 
     assert result.output_dir == output
-    assert result.rule_count == 18
+    assert result.rule_count == 19
     assert len(result.rendered.dashboards) == 6
     assert (output / "compose.yaml").is_file()
     assert (output / "grafana/dashboards/infrastructure-overview.json").is_file()

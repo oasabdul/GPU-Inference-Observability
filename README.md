@@ -183,6 +183,7 @@ spec:
   alerts:
     gpu_temperature_c: 85
     gpu_memory_free_ratio: 0.05
+    gpu_memory_used_ratio: 0.90
     gpu_power_ratio: 1.1
     request_failure_ratio: 0.05
     p95_latency_seconds: 30
@@ -245,8 +246,8 @@ prefix `pai_` for custom metrics and retains upstream metric names unchanged.
 
 Dashboards are provisioned as code and validated by JSON Schema:
 
-1. **GPU hardware** — utilization, framebuffer, temperature, power, clocks, fan,
-   XID, PCIe replays, NVLink bandwidth.
+1. **GPU hardware** — utilization, framebuffer and memory pressure, temperature,
+   power, clocks, fan, XID, PCIe replays, NVLink bandwidth.
 2. **Server health** — CPU, load, memory, filesystems, disk I/O, network,
    uptime, read-only filesystems.
 3. **Inference performance** — running/queued requests, token rates, request
@@ -259,9 +260,9 @@ Dashboards are provisioned as code and validated by JSON Schema:
    disk pressure, firing alerts.
 
 Alert rules cover DCGM/node exporter down, GPU temperature, framebuffer
-exhaustion, XID errors, abnormal power, disk exhaustion, inference runtime down,
-high p95 latency, queue depth, Triton failures, gateway failures/latency/upstream
-health, and Prometheus/OTel platform failures. See
+pressure and exhaustion, XID errors, abnormal power, disk exhaustion, inference
+runtime down, high p95 latency, queue depth, Triton failures, gateway
+failures/latency/upstream health, and Prometheus/OTel platform failures. See
 [docs/dashboards.md](docs/dashboards.md) and [docs/alerts.md](docs/alerts.md).
 
 ## Multi-node monitoring

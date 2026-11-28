@@ -30,7 +30,7 @@
       {
         "kind": "documentation",
         "path": "README.md",
-        "sha256": "2d0e0c94160d0d926e3f66d25d65f5e43acbbf7c6a31e6bfb2fde6dab1cbb050",
+        "sha256": "21ce38329efea115a1dcffbcec6f390e9efeba5fc5782232afdaad0b3090f1f7",
         "size": 2878
       },
       {
@@ -66,8 +66,8 @@
       {
         "kind": "grafana-dashboard",
         "path": "grafana/dashboards/gpu-hardware.json",
-        "sha256": "993f8d060e202fb1f753968d4cd43568a1fb0d972fed6f43efcd9d174c3fdadf",
-        "size": 28896
+        "sha256": "a226e6c6e27849ac931611ff7b8b0dae629e7c8f7016e3958062d90364b1564b",
+        "size": 31045
       },
       {
         "kind": "grafana-dashboard",
@@ -126,31 +126,31 @@
       {
         "kind": "prometheus-rules",
         "path": "prometheus/rules/gateway.yml",
-        "sha256": "fe7861bf9b1dc3b938e139d8e1b6f8aae7f70205e13d0d22f3638e954660d26b",
+        "sha256": "85189887fe1bb6d52f51214b62d77638ced8d599db29d55e3998a95d9c819db9",
         "size": 2390
       },
       {
         "kind": "prometheus-rules",
         "path": "prometheus/rules/gpu.yml",
-        "sha256": "5222033526a262fd426010d2ee3c1ca5819948a9f11d48fc5c908550d09e7829",
-        "size": 3157
+        "sha256": "b17809345d1906321757285d340b0e06fb421375fc66e18b65262cba8114d523",
+        "size": 3994
       },
       {
         "kind": "prometheus-rules",
         "path": "prometheus/rules/host.yml",
-        "sha256": "ed26432ce326622097eeaad13a3087e6ac3e79d9cd966985ef20f43b7f23ad15",
+        "sha256": "ec33ee24e0cd0e017d070d5f98cc52b3085e24c826a4f31389308410c67a1aab",
         "size": 1351
       },
       {
         "kind": "prometheus-rules",
         "path": "prometheus/rules/inference.yml",
-        "sha256": "be46c3a8c6c2c725f3f3c0ee2373e923688c018e983c4101add8d1abd52d113f",
+        "sha256": "197f9ec936a8681d1e2b7ab74d6fb20caf4994bc91f8930ddc4a445fb800d8e4",
         "size": 2816
       },
       {
         "kind": "prometheus-rules",
         "path": "prometheus/rules/platform.yml",
-        "sha256": "3e451be4ca48a8188acffe64845e1484e5a0dbdac40cdfe36ea916639e1a8b07",
+        "sha256": "7fcf5281166edd98ca04ef6b9db3fdc75cf67d214793373bdb8ebc80fcbdec45",
         "size": 1576
       },
       {
@@ -213,7 +213,7 @@
       "prometheus": "prom/prometheus:v3.16.0",
       "tempo": "grafana/tempo:3.1.1"
     },
-    "rules": 18,
+    "rules": 19,
     "services": [
       "prometheus",
       "grafana",

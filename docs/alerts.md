@@ -4,7 +4,7 @@ The generator writes five rule files under `prometheus/rules/`:
 
 | File | Group | Alerts |
 |---|---|---|
-| `gpu.yml` | `gpu` | exporter down, temperature, memory, XID, power |
+| `gpu.yml` | `gpu` | exporter down, temperature, memory pressure/exhaustion, XID, power |
 | `host.yml` | `host` | node-exporter down, disk space |
 | `inference.yml` | `inference` | runtime down, p95 latency, queue depth, Triton failure ratio |
 | `gateway.yml` | `gateway` | exporter down, failure ratio, p95 latency, upstream down |
@@ -76,6 +76,27 @@ than dropping notifications.
   3. Reduce concurrency, tensor parallel size, max model length, or batch size.
   4. Confirm no other process is holding GPU memory.
   5. Do not use `FB_TOTAL`; the ratio uses `FB_FREE + FB_USED`.
+
+### <a id="gpu-memory-pressure-high"></a>GpuMemoryPressureHigh
+
+- Severity: warning
+- For: 10m
+- Expression: `FB_USED / clamp_min(FB_USED + FB_FREE, 1) > 0.90`
+- Meaning: GPU framebuffer usage is above
+  `spec.alerts.gpu_memory_used_ratio` for 10 minutes. This is the earlier warning
+  before `GpuMemoryExhausted`: pressure at 90% leaves little headroom, while
+  exhaustion fires when free memory remains below
+  `spec.alerts.gpu_memory_free_ratio` (5% by default).
+- Runbook:
+  1. Open the **GPU hardware** dashboard and compare the **GPU memory pressure**
+     panel with request rate, KV cache usage, and queue depth.
+  2. Check for memory fragmentation, a long-context request, or a model reload
+     that is holding on to memory.
+  3. Reduce concurrency, KV cache size, max model length, or batch size, or move
+     workloads to another GPU.
+  4. Confirm no other process is using the device (`nvidia-smi`).
+  5. Raise `spec.alerts.gpu_memory_used_ratio` only after verifying that the
+     runtime can safely sustain less headroom; the validator caps it at `0.99`.
 
 ### <a id="gpu-xid-errors"></a>GpuXidErrors
 

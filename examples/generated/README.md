@@ -8,7 +8,7 @@ edit the source `ObservabilityStack` YAML and render again.
 - **3** GPU node(s), **3** inference target(s), and
   **1** gateway target(s) in Prometheus `file_sd`.
 - **6** Grafana dashboard(s): gpu-hardware, server-health, inference-performance, model-metrics, gateway-performance, infrastructure-overview.
-- **18** alert rules across 5 rule files.
+- **19** alert rules across 5 rule files.
 - Compose services: prometheus, grafana, dcgm-exporter, node-exporter, otel-collector.
 - Full-profile services: loki, tempo, alertmanager, alert-sink.
 

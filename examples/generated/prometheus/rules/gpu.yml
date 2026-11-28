@@ -11,7 +11,7 @@ groups:
       summary: DCGM exporter is down on {{ $labels.instance }}
       description: Prometheus cannot scrape the DCGM exporter. GPU dashboards, GPU
         capacity, and GPU alerts are blind until the exporter recovers.
-      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#gpu-exporter-down
+      runbook_url: https://github.com/oasabdul/GPU-Inference-Observability/blob/main/docs/alerts.md#gpu-exporter-down
   - alert: GpuTemperatureHigh
     expr: max by (node_id, gpu, instance) (DCGM_FI_DEV_GPU_TEMP) > 85
     for: 5m
@@ -24,7 +24,7 @@ groups:
       description: GPU {{ $labels.gpu }} on {{ $labels.instance }} has been above
         85 C for 5 minutes (current value {{ $value }} C). Check cooling, fan curves,
         and workload placement.
-      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#gpu-temperature-high
+      runbook_url: https://github.com/oasabdul/GPU-Inference-Observability/blob/main/docs/alerts.md#gpu-temperature-high
   - alert: GpuMemoryExhausted
     expr: "(\n  max by (node_id, gpu, instance) (DCGM_FI_DEV_FB_FREE)\n  /\n  clamp_min(max\
       \ by (node_id, gpu, instance) (DCGM_FI_DEV_FB_FREE + DCGM_FI_DEV_FB_USED), 1)\n\
@@ -37,7 +37,22 @@ groups:
       summary: GPU framebuffer free memory is below the configured ratio
       description: GPU {{ $labels.gpu }} on {{ $labels.node_id }} has less than 0.05
         of framebuffer memory free for 10 minutes. Requests may be preempted or rejected.
-      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#gpu-memory-exhausted
+      runbook_url: https://github.com/oasabdul/GPU-Inference-Observability/blob/main/docs/alerts.md#gpu-memory-exhausted
+  - alert: GpuMemoryPressureHigh
+    expr: "(\n  max by (node_id, gpu, instance) (DCGM_FI_DEV_FB_USED)\n  /\n  clamp_min(max\
+      \ by (node_id, gpu, instance) (DCGM_FI_DEV_FB_USED + DCGM_FI_DEV_FB_FREE), 1)\n\
+      ) > 0.9"
+    for: 10m
+    labels:
+      severity: warning
+      component: gpu
+    annotations:
+      summary: GPU framebuffer memory pressure is above the configured ratio
+      description: GPU {{ $labels.gpu }} on {{ $labels.node_id }} has used more than
+        0.9 of framebuffer memory for 10 minutes. Free capacity is low enough that
+        new requests may be rejected or existing work may be preempted. Reduce concurrency
+        or KV cache usage, or move workloads to another GPU.
+      runbook_url: https://github.com/oasabdul/GPU-Inference-Observability/blob/main/docs/alerts.md#gpu-memory-pressure-high
   - alert: GpuXidErrors
     expr: max by (node_id, gpu, instance) (DCGM_FI_DEV_XID_ERRORS) > 0
     for: 1m
@@ -49,7 +64,7 @@ groups:
       description: DCGM reports XID code {{ $value }} for GPU {{ $labels.gpu }} on
         {{ $labels.instance }}. Some XIDs are benign; correlate with kernel and DCGM
         logs before draining the node.
-      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#gpu-xid-errors
+      runbook_url: https://github.com/oasabdul/GPU-Inference-Observability/blob/main/docs/alerts.md#gpu-xid-errors
   - alert: GpuPowerAbnormal
     expr: "(\n  max by (node_id, gpu, instance) (DCGM_FI_DEV_POWER_USAGE)\n  /\n \
       \ clamp_min(max by (node_id, gpu, instance) (DCGM_FI_DEV_POWER_MGMT_LIMIT),\
@@ -64,4 +79,4 @@ groups:
         1.1 times its configured power management limit for 10 minutes. Check the
         power limit, cooling, and PSU headroom. This rule requires DCGM_FI_DEV_POWER_MGMT_LIMIT
         to be exported.
-      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#gpu-power-abnormal
+      runbook_url: https://github.com/oasabdul/GPU-Inference-Observability/blob/main/docs/alerts.md#gpu-power-abnormal

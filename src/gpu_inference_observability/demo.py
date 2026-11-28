@@ -102,6 +102,7 @@ def demo_config_dict() -> dict[str, Any]:
             "alerts": {
                 "gpu_temperature_c": 85,
                 "gpu_memory_free_ratio": 0.05,
+                "gpu_memory_used_ratio": 0.90,
                 "gpu_power_ratio": 1.1,
                 "request_failure_ratio": 0.05,
                 "p95_latency_seconds": 30,

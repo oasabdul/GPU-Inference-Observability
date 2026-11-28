@@ -47,8 +47,8 @@ dev = [
 gpu-observability = "gpu_inference_observability.cli:main"
 
 [project.urls]
-Documentation = "https://github.com/oasabdul/gpu-inference-observability/tree/main/docs"
-Source = "https://github.com/oasabdul/gpu-inference-observability"
+Documentation = "https://github.com/oasabdul/GPU-Inference-Observability/tree/main/docs"
+Source = "https://github.com/oasabdul/GPU-Inference-Observability"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/gpu_inference_observability"]

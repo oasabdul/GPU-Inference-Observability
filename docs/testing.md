@@ -82,7 +82,7 @@ test requires `DCGM_METRICS_URL`.
 
 ### Alerts
 
-- all 18 required alert names
+- all 19 required alert names
 - every rule has expression, `for`, severity/component, summary, description,
   runbook URL
 - unique names and valid `for` durations
