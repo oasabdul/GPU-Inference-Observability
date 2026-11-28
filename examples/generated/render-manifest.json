@@ -1,0 +1,241 @@
+{
+  "apiVersion": "pai/v1",
+  "kind": "RenderedObservabilityStack",
+  "metadata": {
+    "name": "three-node"
+  },
+  "spec": {
+    "core_services": [
+      "prometheus",
+      "grafana",
+      "dcgm-exporter",
+      "node-exporter",
+      "otel-collector"
+    ],
+    "dashboards": [
+      "gpu-hardware",
+      "server-health",
+      "inference-performance",
+      "model-metrics",
+      "gateway-performance",
+      "infrastructure-overview"
+    ],
+    "files": [
+      {
+        "kind": "documentation",
+        "path": ".env.example",
+        "sha256": "e27980e5c33911ff5c4e97234d6bb4c512a4a86be3ee8fb5fadfc375586ac2a4",
+        "size": 705
+      },
+      {
+        "kind": "documentation",
+        "path": "README.md",
+        "sha256": "2d0e0c94160d0d926e3f66d25d65f5e43acbbf7c6a31e6bfb2fde6dab1cbb050",
+        "size": 2878
+      },
+      {
+        "kind": "alert-sink",
+        "path": "alert-sink/server.py",
+        "sha256": "ff0ed6a79782066b0e16f3f10556cd0f465235d57b2667467dcbf75f9b567ddb",
+        "size": 2679
+      },
+      {
+        "kind": "alertmanager",
+        "path": "alertmanager/alertmanager.yml",
+        "sha256": "29d48022bc4c03c1ef4856576af5b42ebc31df13ead60b10be1717a7fad5ab55",
+        "size": 308
+      },
+      {
+        "kind": "compose",
+        "path": "compose.yaml",
+        "sha256": "74bdf2f87d20b20b9bb80c6024f973df0c7fcefe59a635871959db9b14e28fae",
+        "size": 4864
+      },
+      {
+        "kind": "dcgm",
+        "path": "dcgm-exporter/counters.csv",
+        "sha256": "bae97b38e90db52ace4655dfcc686dd3936698d796a5b9a7134e97e5bbead562",
+        "size": 1223
+      },
+      {
+        "kind": "grafana-dashboard",
+        "path": "grafana/dashboards/gateway-performance.json",
+        "sha256": "c06f814d13da4c3cee470751e0e85dc3d43247bc0745a0f2c3ca39e7bdfacabf",
+        "size": 20052
+      },
+      {
+        "kind": "grafana-dashboard",
+        "path": "grafana/dashboards/gpu-hardware.json",
+        "sha256": "993f8d060e202fb1f753968d4cd43568a1fb0d972fed6f43efcd9d174c3fdadf",
+        "size": 28896
+      },
+      {
+        "kind": "grafana-dashboard",
+        "path": "grafana/dashboards/inference-performance.json",
+        "sha256": "143bc427901f4f7441c7dc6c0ccb8a89c004a57085d486e8289e4c6daeb86fac",
+        "size": 33526
+      },
+      {
+        "kind": "grafana-dashboard",
+        "path": "grafana/dashboards/infrastructure-overview.json",
+        "sha256": "cdc53a117f2d4944d9b48f41e02310141e833d6670597b5c2c4d98bab9ac87da",
+        "size": 28552
+      },
+      {
+        "kind": "grafana-dashboard",
+        "path": "grafana/dashboards/model-metrics.json",
+        "sha256": "220feafa3a3d08e51045a53451186684159f3aa7820647b57d34a9b4e6f05a4c",
+        "size": 26946
+      },
+      {
+        "kind": "grafana-dashboard",
+        "path": "grafana/dashboards/server-health.json",
+        "sha256": "a03d5778bb36d1a434569225858f35bb35b67940442e2af97cd804e5d645c484",
+        "size": 27800
+      },
+      {
+        "kind": "grafana-provisioning",
+        "path": "grafana/provisioning/dashboards/dashboards.yml",
+        "sha256": "ae68290d0ac6fabdb68bbd99ab6cc8548c94fd895318082740f19c2e12598ead",
+        "size": 251
+      },
+      {
+        "kind": "grafana-provisioning",
+        "path": "grafana/provisioning/datasources/datasources.yml",
+        "sha256": "de4758f6137f8c20368fbd60ce2b0c59d00e64bddb078e7d88e3304e6f3ea3e6",
+        "size": 524
+      },
+      {
+        "kind": "loki",
+        "path": "loki/loki.yaml",
+        "sha256": "af4b4c525e7f0e13a730a4da56f6615d1f6c79231fbdb5bb2027903c350b619b",
+        "size": 871
+      },
+      {
+        "kind": "otel",
+        "path": "otel/config.yaml",
+        "sha256": "b4141e6253264a5334beb91b3578d32fff26288770068b653aa07396f91f1f4f",
+        "size": 1301
+      },
+      {
+        "kind": "prometheus",
+        "path": "prometheus/prometheus.yml",
+        "sha256": "61ec8ba7b134cde2a0101674965b3c193ca762003f32c0f25f22fec95c0d5c62",
+        "size": 1627
+      },
+      {
+        "kind": "prometheus-rules",
+        "path": "prometheus/rules/gateway.yml",
+        "sha256": "fe7861bf9b1dc3b938e139d8e1b6f8aae7f70205e13d0d22f3638e954660d26b",
+        "size": 2390
+      },
+      {
+        "kind": "prometheus-rules",
+        "path": "prometheus/rules/gpu.yml",
+        "sha256": "5222033526a262fd426010d2ee3c1ca5819948a9f11d48fc5c908550d09e7829",
+        "size": 3157
+      },
+      {
+        "kind": "prometheus-rules",
+        "path": "prometheus/rules/host.yml",
+        "sha256": "ed26432ce326622097eeaad13a3087e6ac3e79d9cd966985ef20f43b7f23ad15",
+        "size": 1351
+      },
+      {
+        "kind": "prometheus-rules",
+        "path": "prometheus/rules/inference.yml",
+        "sha256": "be46c3a8c6c2c725f3f3c0ee2373e923688c018e983c4101add8d1abd52d113f",
+        "size": 2816
+      },
+      {
+        "kind": "prometheus-rules",
+        "path": "prometheus/rules/platform.yml",
+        "sha256": "3e451be4ca48a8188acffe64845e1484e5a0dbdac40cdfe36ea916639e1a8b07",
+        "size": 1576
+      },
+      {
+        "kind": "prometheus-targets",
+        "path": "prometheus/targets/dcgm-exporter.json",
+        "sha256": "2cb8bcb263dd5cd06c5037433d3fe4b5e72a0efa5cc11c8cde343538947cff83",
+        "size": 568
+      },
+      {
+        "kind": "prometheus-targets",
+        "path": "prometheus/targets/gateway-private-gateway.json",
+        "sha256": "7782ebeadaffbd8d37e2243f6d5bead4e0b76453a199c90a8ce64097c6f168f8",
+        "size": 150
+      },
+      {
+        "kind": "prometheus-targets",
+        "path": "prometheus/targets/inference-sglang-main.json",
+        "sha256": "9076189a1b16c9d020e4c888000b3c8fcaa6f70012a88c99011b02dafd1bb1b7",
+        "size": 249
+      },
+      {
+        "kind": "prometheus-targets",
+        "path": "prometheus/targets/inference-triton-main.json",
+        "sha256": "77a87cbb6127fd49ab4e05751831a35e6b74bfe618f64566e84db574c83cfc4a",
+        "size": 244
+      },
+      {
+        "kind": "prometheus-targets",
+        "path": "prometheus/targets/inference-vllm-main.json",
+        "sha256": "31c1f2f7cc2f54dcf7f6b027c6cec7ea9cf0d4b565c28b0a96aefd6eff318d98",
+        "size": 258
+      },
+      {
+        "kind": "prometheus-targets",
+        "path": "prometheus/targets/node-exporter.json",
+        "sha256": "e0e3079db329afc1208f090e8cd7cdf03fb9c7948abb0027a179d7bdd8340612",
+        "size": 568
+      },
+      {
+        "kind": "tempo",
+        "path": "tempo/tempo.yaml",
+        "sha256": "b067c0ccffcf17af80ca33f51ac3c07c0555e6aab3543397682281518d3ea4bd",
+        "size": 450
+      }
+    ],
+    "full_services": [
+      "loki",
+      "tempo",
+      "alertmanager",
+      "alert-sink"
+    ],
+    "images": {
+      "alert-sink": "python:3.12.16-alpine3.24",
+      "alertmanager": "prom/alertmanager:v0.35.1",
+      "dcgm-exporter": "nvcr.io/nvidia/k8s/dcgm-exporter:4.6.1-4.8.4-distroless",
+      "grafana": "grafana/grafana:13.3.2",
+      "loki": "grafana/loki:3.7.11",
+      "node-exporter": "prom/node-exporter:v1.13.1",
+      "otel-collector": "otel/opentelemetry-collector-contrib:0.166.0",
+      "prometheus": "prom/prometheus:v3.16.0",
+      "tempo": "grafana/tempo:3.1.1"
+    },
+    "rules": 18,
+    "services": [
+      "prometheus",
+      "grafana",
+      "dcgm-exporter",
+      "node-exporter",
+      "otel-collector",
+      "loki",
+      "tempo",
+      "alertmanager",
+      "alert-sink"
+    ],
+    "targets": {
+      "dcgm_targets": 3,
+      "gateway_targets": 1,
+      "inference_targets": 3,
+      "node_targets": 3
+    },
+    "version": "0.1.0",
+    "warnings": [
+      "OTel log/trace export requires the 'full' Compose profile; Loki and Tempo are not started by the core profile.",
+      "The local dcgm-exporter service requires an NVIDIA GPU and the NVIDIA Container Toolkit; use per-node DCGM exporters for central monitoring.",
+      "GRAFANA_ADMIN_PASSWORD is required at Compose runtime and is intentionally not written to any generated file."
+    ]
+  }
+}

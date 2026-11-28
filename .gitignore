@@ -1,0 +1,29 @@
+# Python
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.pyright/
+
+# Local deployment state and secrets
+.env
+.env.*
+!.env.example
+.gpu-observability/
+examples/generated/.env
+secrets/
+
+# Logs and OS artifacts
+*.log
+.DS_Store
+.idea/
+.vscode/

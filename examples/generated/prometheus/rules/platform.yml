@@ -1,0 +1,36 @@
+groups:
+- name: platform
+  rules:
+  - alert: PrometheusConfigReloadFailed
+    expr: prometheus_config_last_reload_successful == 0
+    for: 10m
+    labels:
+      severity: warning
+      component: platform
+    annotations:
+      summary: Prometheus rejected its last configuration reload
+      description: The running configuration may be stale. Run `promtool check config
+        /etc/prometheus/prometheus.yml` and inspect Prometheus logs.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#prometheus-config-reload-failed
+  - alert: PrometheusRuleEvaluationFailures
+    expr: increase(prometheus_rule_evaluation_failures_total[10m]) > 0
+    for: 5m
+    labels:
+      severity: warning
+      component: platform
+    annotations:
+      summary: Prometheus rule evaluation is failing
+      description: One or more rule groups failed to evaluate in the last 10 minutes.
+        Check the rule file syntax and Prometheus logs.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#prometheus-rule-evaluation-failures
+  - alert: OtelCollectorDown
+    expr: up{job="otel-collector"} == 0
+    for: 5m
+    labels:
+      severity: warning
+      component: platform
+    annotations:
+      summary: OpenTelemetry Collector is unavailable
+      description: OTLP metrics ingestion is unavailable. Prometheus scrapes of runtime
+        and DCGM endpoints are unaffected.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#otel-collector-down

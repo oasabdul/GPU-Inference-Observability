@@ -1,0 +1,15 @@
+[
+  {
+    "labels": {
+      "engine": "triton",
+      "gpu_model": "h200",
+      "inference": "triton-main",
+      "node_id": "gpu-03",
+      "site": "dc2",
+      "stack": "three-node"
+    },
+    "targets": [
+      "10.0.0.13:8002"
+    ]
+  }
+]

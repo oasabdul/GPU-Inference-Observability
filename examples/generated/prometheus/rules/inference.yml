@@ -1,0 +1,58 @@
+groups:
+- name: inference
+  rules:
+  - alert: InferenceRuntimeDown
+    expr: up{job=~"inference-.+"} == 0
+    for: 3m
+    labels:
+      severity: critical
+      component: inference
+    annotations:
+      summary: Inference runtime is unavailable on {{ $labels.instance }}
+      description: Prometheus cannot scrape an inference runtime. Clients will fail
+        unless another replica serves them.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#inference-runtime-down
+  - alert: InferenceP95LatencyHigh
+    expr: "(\n  histogram_quantile(0.95, sum by (le, instance) (rate(vllm:e2e_request_latency_seconds_bucket[5m])))\
+      \ > 30\n)\nor\n(\n  histogram_quantile(0.95, sum by (le, instance) (rate(sglang:e2e_request_latency_seconds_bucket[5m])))\
+      \ > 30\n)"
+    for: 10m
+    labels:
+      severity: warning
+      component: inference
+    annotations:
+      summary: Inference p95 end-to-end latency is above the configured threshold
+      description: p95 end-to-end request latency has exceeded 30 seconds for 10 minutes
+        on { $labels.instance }. Triton does not expose an end-to-end latency histogram
+        in the metrics used by this package, so this rule covers vLLM and SGLang.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#inference-p95-latency-high
+  - alert: InferenceQueueDepthHigh
+    expr: 'max by (instance) (vllm:num_requests_waiting) > 32
+
+      or
+
+      max by (instance) (sglang:num_queue_reqs) > 32'
+    for: 10m
+    labels:
+      severity: warning
+      component: inference
+    annotations:
+      summary: Inference queue depth is above the configured threshold
+      description: The waiting queue on {{ $labels.instance }} has exceeded 32 requests
+        for 10 minutes. Add capacity or investigate a slow model or GPU bottleneck.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#inference-queue-depth-high
+  - alert: TritonRequestFailureRatioHigh
+    expr: "(\n  sum by (instance) (rate(nv_inference_request_failure[5m]))\n  /\n\
+      \  clamp_min(\n    sum by (instance) (rate(nv_inference_request_success[5m]))\n\
+      \    +\n    sum by (instance) (rate(nv_inference_request_failure[5m])),\n  \
+      \  1e-9\n  )\n) > 0.05"
+    for: 5m
+    labels:
+      severity: warning
+      component: inference
+    annotations:
+      summary: Triton request failure ratio is above the configured threshold
+      description: More than 0.05 of Triton requests have failed for 5 minutes on
+        {{ $labels.instance }}. Inspect model backend logs and the failure reason
+        labels.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#triton-request-failure-ratio-high

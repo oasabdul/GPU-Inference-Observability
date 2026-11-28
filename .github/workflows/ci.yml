@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install Python
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install locked dependencies
+        run: uv sync --frozen --extra dev --python ${{ matrix.python-version }}
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Format check
+        run: uv run ruff format --check .
+
+      - name: Unit tests
+        run: uv run pytest -m "not integration and not gpu" -q
+
+      - name: Validate example
+        run: uv run gpu-observability validate --config examples/three-node.yaml
+
+      - name: Demo (no GPU, no services)
+        run: uv run gpu-observability demo
+
+      - name: Compose config when available
+        run: |
+          if docker compose version >/dev/null 2>&1; then
+            GRAFANA_ADMIN_PASSWORD="$(openssl rand -hex 16)" \
+              docker compose -f examples/generated/compose.yaml config --quiet
+            echo "docker compose config passed"
+          else
+            echo "docker compose unavailable; skipping Compose validation"
+          fi
+
+      - name: Build package
+        run: uv build
+
+      - name: Upload distributions
+        if: matrix.python-version == '3.13'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpu-inference-observability-dist
+          path: dist/
+          if-no-files-found: error

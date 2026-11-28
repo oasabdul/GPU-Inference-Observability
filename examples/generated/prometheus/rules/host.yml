@@ -1,0 +1,29 @@
+groups:
+- name: host
+  rules:
+  - alert: NodeExporterDown
+    expr: up{job="node-exporter"} == 0
+    for: 5m
+    labels:
+      severity: critical
+      component: host
+    annotations:
+      summary: Node exporter is down on {{ $labels.instance }}
+      description: Host CPU, memory, disk, and network metrics are missing. The host
+        may be unavailable or the node exporter may be blocked.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#node-exporter-down
+  - alert: DiskSpaceLow
+    expr: "(\n  node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs|ramfs\"\
+      ,mountpoint!~\"/boot.*\"}\n  /\n  node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs|ramfs\"\
+      ,mountpoint!~\"/boot.*\"}\n) < 0.1\nand\nnode_filesystem_size_bytes{fstype!~\"\
+      tmpfs|overlay|squashfs|ramfs\",mountpoint!~\"/boot.*\"} > 0"
+    for: 15m
+    labels:
+      severity: warning
+      component: host
+    annotations:
+      summary: Filesystem free space is below the configured ratio
+      description: Filesystem {{ $labels.mountpoint }} on {{ $labels.instance }} has
+        less than 0.1 of its capacity free for 15 minutes. Model caches and logs may
+        fail to write.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#disk-space-low

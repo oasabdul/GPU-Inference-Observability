@@ -1,0 +1,67 @@
+apiVersion: pai/v1
+kind: ObservabilityStack
+metadata:
+  name: three-node
+spec:
+  prometheus:
+    retention: 15d
+    scrape_interval: 15s
+    evaluation_interval: 15s
+    external_url: http://localhost:9090
+  grafana:
+    port: 3000
+    admin_user: admin
+    dashboards:
+      - gpu-hardware
+      - server-health
+      - inference-performance
+      - model-metrics
+      - gateway-performance
+      - infrastructure-overview
+  nodes:
+    - node_id: gpu-01
+      address: 10.0.0.11
+      labels:
+        site: dc1
+        gpu_model: rtx-pro-6000-blackwell
+    - node_id: gpu-02
+      address: 10.0.0.12
+      labels:
+        site: dc1
+        gpu_model: h100-sxm
+    - node_id: gpu-03
+      address: 10.0.0.13
+      labels:
+        site: dc2
+        gpu_model: h200
+  inference:
+    - name: vllm-main
+      engine: vllm
+      address: 10.0.0.11:8000
+      metrics_path: /metrics
+    - name: sglang-main
+      engine: sglang
+      address: 10.0.0.12:30000
+      metrics_path: /metrics
+    - name: triton-main
+      engine: triton
+      address: 10.0.0.13:8002
+      metrics_path: /metrics
+  gateway:
+    - name: private-gateway
+      address: 10.0.0.10:8080
+      metrics_path: /metrics
+  alerts:
+    gpu_temperature_c: 85
+    gpu_memory_free_ratio: 0.05
+    gpu_power_ratio: 1.1
+    request_failure_ratio: 0.05
+    p95_latency_seconds: 30
+    disk_free_ratio: 0.10
+    queue_depth: 32
+  otel:
+    enabled: true
+    otlp_http_port: 4318
+    otlp_grpc_port: 4317
+    logs_enabled: true
+    traces_enabled: true

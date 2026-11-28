@@ -1,0 +1,35 @@
+[
+  {
+    "labels": {
+      "gpu_model": "rtx-pro-6000-blackwell",
+      "node_id": "gpu-01",
+      "site": "dc1",
+      "stack": "three-node"
+    },
+    "targets": [
+      "10.0.0.11:9100"
+    ]
+  },
+  {
+    "labels": {
+      "gpu_model": "h100-sxm",
+      "node_id": "gpu-02",
+      "site": "dc1",
+      "stack": "three-node"
+    },
+    "targets": [
+      "10.0.0.12:9100"
+    ]
+  },
+  {
+    "labels": {
+      "gpu_model": "h200",
+      "node_id": "gpu-03",
+      "site": "dc2",
+      "stack": "three-node"
+    },
+    "targets": [
+      "10.0.0.13:9100"
+    ]
+  }
+]

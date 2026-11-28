@@ -1,0 +1,17 @@
+apiVersion: pai/v1
+kind: ObservabilityStack
+metadata:
+  name: minimal
+spec:
+  nodes:
+    - node_id: gpu-01
+      address: 10.0.0.11
+  inference:
+    - name: vllm-main
+      engine: vllm
+      address: 10.0.0.11:8000
+      metrics_path: /metrics
+  otel:
+    enabled: true
+    otlp_http_port: 4318
+    otlp_grpc_port: 4317

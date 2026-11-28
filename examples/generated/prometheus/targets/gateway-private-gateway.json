@@ -1,0 +1,11 @@
+[
+  {
+    "labels": {
+      "gateway_name": "private-gateway",
+      "stack": "three-node"
+    },
+    "targets": [
+      "10.0.0.10:8080"
+    ]
+  }
+]

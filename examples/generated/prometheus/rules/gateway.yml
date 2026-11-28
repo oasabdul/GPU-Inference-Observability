@@ -1,0 +1,52 @@
+groups:
+- name: gateway
+  rules:
+  - alert: GatewayExporterDown
+    expr: up{job=~"gateway-.+"} == 0
+    for: 3m
+    labels:
+      severity: critical
+      component: gateway
+    annotations:
+      summary: Private inference gateway metrics are unavailable
+      description: Prometheus cannot scrape the gateway. Routing, authentication,
+        and upstream failures are invisible until metrics return.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#gateway-exporter-down
+  - alert: GatewayRequestFailureRatioHigh
+    expr: "(\n  sum by (instance) (rate(pai_gateway_upstream_errors_total[5m]))\n\
+      \  /\n  clamp_min(sum by (instance) (rate(pai_gateway_requests_total[5m])),\
+      \ 1e-9)\n) > 0.05"
+    for: 5m
+    labels:
+      severity: warning
+      component: gateway
+    annotations:
+      summary: Gateway upstream error ratio is above the configured threshold
+      description: More than 0.05 of gateway requests have resulted in upstream errors
+        for 5 minutes on {{ $labels.instance }}. Check runtime health and gateway
+        retry settings.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#gateway-request-failure-ratio-high
+  - alert: GatewayP95LatencyHigh
+    expr: histogram_quantile(0.95, sum by (le, instance) (rate(pai_gateway_request_duration_seconds_bucket[5m])))
+      > 30
+    for: 10m
+    labels:
+      severity: warning
+      component: gateway
+    annotations:
+      summary: Gateway p95 latency is above the configured threshold
+      description: Gateway p95 request latency has exceeded 30 seconds for 10 minutes.
+        This panel assumes the gateway exposes a Prometheus histogram with a _bucket
+        series.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#gateway-p95-latency-high
+  - alert: GatewayUpstreamDown
+    expr: pai_gateway_upstream_up == 0
+    for: 5m
+    labels:
+      severity: critical
+      component: gateway
+    annotations:
+      summary: Gateway upstream reports unhealthy
+      description: The gateway marks an upstream as down (pai_gateway_upstream_up=0)
+        on {{ $labels.instance }}. Traffic to that upstream will fail or be retried.
+      runbook_url: https://github.com/oasabdul/gpu-inference-observability/blob/main/docs/alerts.md#gateway-upstream-down
