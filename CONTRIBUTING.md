@@ -29,6 +29,9 @@ uv run gpu-observability demo
 uv build
 ```
 
+`make check` runs `ruff check`, `ruff format --check`, and the unit suite in one
+step. It is a convenience wrapper; CI runs the same checks separately.
+
 If Docker Compose is available:
 
 ```bash

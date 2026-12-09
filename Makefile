@@ -4,7 +4,7 @@ UV ?= uv
 CONFIG ?= examples/three-node.yaml
 OUTPUT ?= examples/generated
 
-.PHONY: help install lock lint format format-check test test-cov validate render demo compose-config build clean
+.PHONY: help install lock lint format format-check check test test-cov validate render demo compose-config build clean
 
 help:
 	@echo "Targets:"
@@ -13,6 +13,7 @@ help:
 	@echo "  lint          Run ruff check"
 	@echo "  format        Run ruff format"
 	@echo "  format-check  Check formatting without changing files"
+	@echo "  check         Run lint, format-check, and unit tests"
 	@echo "  test          Run unit tests (excludes integration/gpu)"
 	@echo "  test-cov      Run unit tests with coverage"
 	@echo "  validate      Validate $(CONFIG)"
@@ -36,6 +37,8 @@ format:
 
 format-check:
 	$(UV) run ruff format --check .
+
+check: lint format-check test
 
 test:
 	$(UV) run pytest -m "not integration and not gpu" -q
