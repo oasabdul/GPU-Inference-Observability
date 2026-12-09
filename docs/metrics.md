@@ -47,6 +47,11 @@ or driver are omitted by the exporter; the dashboards show no series for them.
 `DCGM_FI_DEV_FB_TOTAL` is not requested because it is not consistently emitted;
 the memory ratio uses `FB_FREE / (FB_FREE + FB_USED)`.
 
+`DCGM_FI_DEV_SM_CLOCK` and `DCGM_FI_DEV_MEM_CLOCK` are exported in MHz. The
+**SM and memory clocks** panel uses Grafana's `mhz` unit and displays the raw
+values without multiplying them, so a 1980 MHz clock is shown as 1980 MHz rather
+than 1.98 kHz.
+
 DCGM Exporter adds labels such as `gpu`, `UUID`, `device`, `modelName`, and
 `hostname`. Prometheus target labels add the stable `node_id`, `site`,
 `gpu_model`, and `stack` labels from `file_sd`. Dashboards group by `node_id` and

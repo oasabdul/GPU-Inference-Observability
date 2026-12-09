@@ -660,7 +660,7 @@
         "type": "prometheus",
         "uid": "prometheus"
       },
-      "description": "DCGM_FI_DEV_SM_CLOCK and DCGM_FI_DEV_MEM_CLOCK are exported in MHz and scaled to Hz for display.",
+      "description": "DCGM_FI_DEV_SM_CLOCK and DCGM_FI_DEV_MEM_CLOCK are exported in MHz; the panel uses Grafana's MHz unit without conversion.",
       "fieldConfig": {
         "defaults": {
           "custom": {
@@ -676,7 +676,7 @@
             "showPoints": "never",
             "spanNulls": false
           },
-          "unit": "hertz"
+          "unit": "mhz"
         },
         "overrides": []
       },

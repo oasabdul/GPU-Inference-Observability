@@ -457,10 +457,10 @@ def _gpu_hardware(config: ObservabilityStack) -> dict[str, Any]:
                 "{{node_id}} MEM {{gpu}}",
             ),
         ],
-        unit="hertz",
+        unit="mhz",
         description=(
-            "DCGM_FI_DEV_SM_CLOCK and DCGM_FI_DEV_MEM_CLOCK are exported in MHz and "
-            "scaled to Hz for display."
+            "DCGM_FI_DEV_SM_CLOCK and DCGM_FI_DEV_MEM_CLOCK are exported in MHz; "
+            "the panel uses Grafana's MHz unit without conversion."
         ),
     )
     builder.add_timeseries(

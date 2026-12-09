@@ -15,6 +15,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 - **GPU memory pressure** panel on the `gpu-hardware` dashboard with thresholds
   driven by the same alert setting.
 
+### Fixed
+
+- The **SM and memory clocks** panel now uses Grafana's `mhz` unit for DCGM's
+  megahertz values instead of labeling them as hertz.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

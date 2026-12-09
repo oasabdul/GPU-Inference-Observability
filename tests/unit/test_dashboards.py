@@ -194,6 +194,16 @@ def test_gpu_memory_pressure_panel_uses_framebuffer_ratio(dashboards) -> None:
     assert steps[-1]["value"] == 90
 
 
+def test_clock_panel_uses_megahertz_unit(dashboards) -> None:
+    panels = {panel["title"]: panel for panel in dashboards["gpu-hardware"]["panels"]}
+    panel = panels["SM and memory clocks"]
+    assert panel["fieldConfig"]["defaults"]["unit"] == "mhz"
+    assert "MHz" in panel["description"]
+    expressions = [target["expr"] for target in panel["targets"]]
+    assert any("DCGM_FI_DEV_SM_CLOCK" in expr for expr in expressions)
+    assert any("DCGM_FI_DEV_MEM_CLOCK" in expr for expr in expressions)
+
+
 def test_server_dashboard_covers_health_panels(dashboards) -> None:
     titles = {panel["title"] for panel in dashboards["server-health"]["panels"]}
     assert {

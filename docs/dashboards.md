@@ -61,7 +61,7 @@ Panels:
 - GPU temperature and memory temperature (temperature thresholds come from
   `spec.alerts.gpu_temperature_c`)
 - Power draw vs configured limit (`POWER_USAGE`, `POWER_MGMT_LIMIT`)
-- SM and memory clocks (MHz scaled to Hz for display)
+- SM and memory clocks (MHz; displayed with Grafana's `mhz` unit, no conversion)
 - Fan speed (`FAN_SPEED`)
 - XID error code (last code, not a count) and GPU count
 - PCIe replay rate and NVLink aggregate bandwidth

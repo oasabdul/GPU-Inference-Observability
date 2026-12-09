@@ -66,8 +66,8 @@
       {
         "kind": "grafana-dashboard",
         "path": "grafana/dashboards/gpu-hardware.json",
-        "sha256": "a226e6c6e27849ac931611ff7b8b0dae629e7c8f7016e3958062d90364b1564b",
-        "size": 31045
+        "sha256": "9a6e4f1b8e41bcdcc3df6d4059f8eeda21a250468cb0c9df6eb1b83eb85e9a74",
+        "size": 31068
       },
       {
         "kind": "grafana-dashboard",
