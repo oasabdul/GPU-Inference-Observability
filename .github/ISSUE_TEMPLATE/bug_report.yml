@@ -1,0 +1,89 @@
+name: Bug report
+description: Report a reproducible problem with the CLI, renderer, dashboards, alerts, or Compose stack.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please remove secrets,
+        prompts, API keys, customer data, and internal hostnames before posting.
+        Security issues belong in the private channel described in SECURITY.md.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the problem.
+      placeholder: The rendered Prometheus rule file contains ...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact commands and the smallest configuration that shows the problem.
+      placeholder: |
+        1. uv run gpu-observability render --config examples/three-node.yaml --output /tmp/stack
+        2. GRAFANA_ADMIN_PASSWORD=test docker compose -f /tmp/stack/compose.yaml config
+        3. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: gpu-observability version
+      description: Output of `uv run gpu-observability version`.
+      placeholder: gpu-observability 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Deployment or command
+      options:
+        - CLI only (validate, render, targets, query)
+        - Docker Compose core profile
+        - Docker Compose full profile
+        - Demo
+        - Other or not sure
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, Docker/Compose version, and whether a GPU is present.
+      placeholder: Ubuntu 24.04, Python 3.12, Docker 27, Compose v2.29, NVIDIA H100
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant configuration
+      description: Paste the `pai/v1` YAML with secrets and internal addresses redacted.
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or output
+      description: Paste the error output, `docker compose logs`, or Prometheus/Grafana output.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed secrets, prompts, customer data, and private addresses.
+          required: true
+        - label: I ran the default test suite or explained why I could not.
+          required: false
