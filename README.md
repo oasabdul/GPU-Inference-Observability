@@ -372,6 +372,7 @@ future change.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Run lint and unit tests before opening a
 change. Do not commit generated secrets or edit `examples/generated` by hand.
+Near-term plans and explicit non-goals are listed in [docs/roadmap.md](docs/roadmap.md).
 
 ## Licence
 
