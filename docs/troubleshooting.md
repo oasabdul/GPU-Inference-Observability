@@ -1,5 +1,8 @@
 # Troubleshooting
 
+For dashboard, alert, and multi-node questions, start with
+[faq.md](faq.md). The sections below cover command and deployment failures.
+
 ## The CLI cannot find the package
 
 Run from the repository root and use the project environment:

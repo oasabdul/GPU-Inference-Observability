@@ -310,7 +310,8 @@ Common issues:
 - **`docker compose config` fails**: Compose enforces the required password even
   for syntax validation. Supply a throwaway value.
 
-More detail in [docs/troubleshooting.md](docs/troubleshooting.md).
+More detail in [docs/troubleshooting.md](docs/troubleshooting.md) and the
+[dashboard, alert, and multi-node FAQ](docs/faq.md).
 
 ## Security
 
