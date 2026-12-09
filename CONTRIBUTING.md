@@ -40,6 +40,19 @@ GRAFANA_ADMIN_PASSWORD="$(openssl rand -hex 16)" \
 `promtool check rules`; otherwise that check is skipped and must not be described
 as full validation.
 
+### Optional pre-commit hooks
+
+The repository includes `.pre-commit-config.yaml` for local, staged-file checks.
+It is not a dependency and CI does not run it. Install it once with:
+
+```bash
+uvx pre-commit install
+```
+
+The hooks run `ruff check --fix` and `ruff format` on staged Python files. They
+mutate files, so re-stage anything they change. CI still runs the non-mutating
+`ruff check .` and `ruff format --check .` gates.
+
 ## Making changes
 
 ### Configuration
