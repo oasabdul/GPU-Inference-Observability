@@ -1,0 +1,68 @@
+name: Feature request
+description: Suggest a capability, metric, dashboard, alert, or documentation improvement.
+title: "feat: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the operational problem before the implementation. This
+        project favors real upstream metrics and small, verifiable changes over
+        broad features that cannot be tested.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to observe or operate, and what is missing today?
+      placeholder: When a node has multiple GPUs, I need ...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the smallest useful change, including metric names, configuration fields, or commands if known.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds, upstream tools, or other approaches you have tried.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Configuration and validation
+        - Rendering and generated files
+        - GPU metrics or dashboards
+        - Host metrics or dashboards
+        - Inference metrics (vLLM, SGLang, Triton)
+        - Gateway metrics
+        - Alerts and runbooks
+        - Multi-node deployment
+        - Compose or images
+        - CLI
+        - Documentation or examples
+        - Tests and CI
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Links to upstream metric docs, screenshots, or example configurations. Remove secrets and customer data.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This request uses real upstream metrics or clearly labels any proposed contract.
+          required: true
+        - label: I removed secrets, prompts, customer data, and private addresses.
+          required: true
