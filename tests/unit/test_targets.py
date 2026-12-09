@@ -4,7 +4,12 @@ import json
 
 import pytest
 
-from gpu_inference_observability.models import ObservabilityStack
+from gpu_inference_observability.models import (
+    GatewayTarget,
+    InferenceTarget,
+    Node,
+    ObservabilityStack,
+)
 from gpu_inference_observability.targets import build_targets
 from gpu_inference_observability.utils import format_host_port
 
@@ -40,6 +45,26 @@ def test_gateway_target_has_gateway_name_and_no_node(stack: ObservabilityStack) 
     assert gateway["targets"] == ["10.0.0.10:8080"]
     assert gateway["labels"]["gateway_name"] == "private-gateway"
     assert "node_id" not in gateway["labels"]
+
+
+def test_ipv6_targets_inherit_node_labels(stack: ObservabilityStack) -> None:
+    config = stack.model_copy(deep=True)
+    config.spec.nodes = [Node(node_id="gpu-ipv6", address="2001:db8::10", labels={"site": "dc2"})]
+    config.spec.inference = [
+        InferenceTarget(name="vllm-ipv6", engine="vllm", address="[2001:db8::10]:8000")
+    ]
+    config.spec.gateway = [GatewayTarget(name="gw-ipv6", address="[2001:db8::10]:8080")]
+
+    plan = build_targets(config)
+
+    assert plan.dcgm[0]["targets"] == ["[2001:db8::10]:9400"]
+    inference = plan.inference["vllm-ipv6"][0]
+    assert inference["targets"] == ["[2001:db8::10]:8000"]
+    assert inference["labels"]["node_id"] == "gpu-ipv6"
+    assert inference["labels"]["site"] == "dc2"
+    gateway = plan.gateway["gw-ipv6"][0]
+    assert gateway["labels"]["node_id"] == "gpu-ipv6"
+    assert gateway["labels"]["site"] == "dc2"
 
 
 def test_target_files_are_valid_json(rendered) -> None:
